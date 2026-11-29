@@ -23,7 +23,9 @@
   ],
   "require": {
     "silverstripe/recipe-core": "^6.0",
-    "silverstripe/framework": "^6.3.10"
+    "silverstripe/framework": "^6.3.10",
+    "sunnysideup/ecommerce": "dev-main",
+    "sunnysideup/migrate-data": "dev-main"
   },
   "autoload": {
     "psr-4": {
