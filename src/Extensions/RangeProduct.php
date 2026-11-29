@@ -4,17 +4,14 @@ namespace Sunnysideup\EcommerceRanges\Extensions;
 
 use SilverStripe\Forms\FieldList;
 
-use SilverStripe\Core\Extension;
+use SilverStripe\ORM\DataExtension;
 
 use Sunnysideup\Ecommerce\Pages\Product;
 use Sunnysideup\Ecommerce\Pages\ProductGroup;
-
-use Sunnysideup\EcommerceRanges\Api\StringAPI;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\CheckboxSetField;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\GridField\GridField;
-use SilverStripe\Forms\GridField\GridFieldAddExistingAutocompleter;
 use SilverStripe\Forms\HeaderField;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Forms\TreeDropdownField;
@@ -27,7 +24,7 @@ use Sunnysideup\Ecommerce\Model\Money\EcommerceCurrency;
 use Sunnysideup\Ecommerce\Config\EcommerceConfig;
 
 
-class RangeProduct extends Extension
+class RangeProduct extends DataExtension
 {
     private static $casting = [
         'RangeIdentifierCalculated' => 'Varchar',
@@ -71,14 +68,14 @@ class RangeProduct extends Extension
 
     public function updateCMSFields(FieldList $fields)
     {
-        if($this->owner->hasMethod('rangeGetCMSFields')) {
-            $this->owner->rangeGetCMSFields($fields);
+        if($this->getOwner()->hasMethod('rangeGetCMSFields')) {
+            $this->getOwner()->rangeGetCMSFields($fields);
         }
     }
 
     public function IDForSearchResultsExtension()
     {
-        return $this->owner->IsRangeChild() ? $this->owner->RangeParentID : null;
+        return $this->getOwner()->IsRangeChild() ? $this->getOwner()->RangeParentID : null;
     }
 
 
@@ -109,18 +106,14 @@ class RangeProduct extends Extension
 
     public function IsRangeChild(): bool
     {
-        if (null === $this->getOwner()->_is_range_child) {
-            $this->getOwner()->_is_range_child = ((bool) $this->getOwner()->MyRangeParent());
-        }
+        $this->getOwner()->_is_range_child ??= (bool) $this->getOwner()->MyRangeParent();
 
         return $this->getOwner()->_is_range_child;
     }
 
     public function IsRangeParent(): bool
     {
-        if (null === $this->getOwner()->_is_range_parent) {
-            $this->getOwner()->_is_range_parent = $this->getOwner()->RangeChildren()->exists();
-        }
+        $this->getOwner()->_is_range_parent ??= $this->getOwner()->RangeChildren()->exists();
 
         return $this->getOwner()->_is_range_parent;
     }
@@ -289,7 +282,7 @@ class RangeProduct extends Extension
         return $this->getOwner()->_all_range_parents;
     }
 
-    protected function PotentialRangeProducts(): ?DataList
+    public function PotentialRangeProducts(): ?DataList
     {
         if (null === $this->getOwner()->_potentialRangeProducts) {
             $className = EcommerceConfig::get(ProductGroup::class, 'base_buyable_class');;
@@ -322,7 +315,7 @@ class RangeProduct extends Extension
     }
 
 
-    protected function rangeOnBeforeWrite()
+    public function rangeOnBeforeWrite()
     {
         if ($this->getOwner()->isChanged('RangeParentID') && $this->getOwner()->isPublished()) {
             if (self::$_write_to_live < 1) {
@@ -340,7 +333,7 @@ class RangeProduct extends Extension
         }
     }
 
-    protected function rangeGetCMSFields($fields)
+    public function rangeGetCMSFields($fields)
     {
         if ($this->getOwner()->getAllRangeParents()) {
             $fields->addFieldToTab(
@@ -461,7 +454,7 @@ class RangeProduct extends Extension
         }
     }
 
-    protected function rangeOnAfterWrite()
+    public function rangeOnAfterWrite()
     {
         if (1 === self::$_write_to_live) {
             ++self::$_write_to_live;

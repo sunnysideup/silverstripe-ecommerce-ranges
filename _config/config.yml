@@ -1,4 +1,9 @@
-
+---
+Name: ecommerce-ranges
+---
+Sunnysideup\Ecommerce\Pages\Product:
+  extensions:
+    - Sunnysideup\EcommerceRanges\Extensions\RangeProduct
 
 Sunnysideup\Ecommerce\ProductsAndGroups\BaseProductList:
   default_product_filter:

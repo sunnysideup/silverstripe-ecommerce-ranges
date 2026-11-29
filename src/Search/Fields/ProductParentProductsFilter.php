@@ -39,7 +39,7 @@ class ProductParentProductsFilter extends ExactMatchFilter
                 }
             }
 
-            if (! empty($rangeParents)) {
+            if ($rangeParents !== []) {
                 $className = EcommerceConfig::get(ProductGroup::class, 'base_buyable_class');
                 $tableName = Injector::inst()->get($className)->Config()->table_name;
                 $query = $query->where('
