@@ -22,7 +22,8 @@
     }
   ],
   "require": {
-    "silverstripe/recipe-core": "^6.0"
+    "silverstripe/recipe-core": "^6.0",
+    "silverstripe/framework": "^6.3.10"
   },
   "autoload": {
     "psr-4": {
