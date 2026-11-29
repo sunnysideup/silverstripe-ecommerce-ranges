@@ -14,7 +14,7 @@ class StringAPI
 
     public static function longest_common_substring($words)
     {
-        $words = array_map('strtolower', array_map('trim', $words));
+        $words = array_map(strtolower(...), array_map(trim(...), $words));
         $sort_by_strlen = function ($a, $b) {
             if (strlen($a) === strlen($b)) {
                 return strcmp($a, $b);

@@ -8,13 +8,10 @@ use SilverStripe\Core\Extension;
 
 use Sunnysideup\Ecommerce\Pages\Product;
 use Sunnysideup\Ecommerce\Pages\ProductGroup;
-
-use Sunnysideup\EcommerceRanges\Api\StringAPI;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\CheckboxSetField;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\GridField\GridField;
-use SilverStripe\Forms\GridField\GridFieldAddExistingAutocompleter;
 use SilverStripe\Forms\HeaderField;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Forms\TreeDropdownField;
@@ -71,14 +68,14 @@ class RangeProduct extends Extension
 
     public function updateCMSFields(FieldList $fields)
     {
-        if($this->owner->hasMethod('rangeGetCMSFields')) {
-            $this->owner->rangeGetCMSFields($fields);
+        if($this->getOwner()->hasMethod('rangeGetCMSFields')) {
+            $this->getOwner()->rangeGetCMSFields($fields);
         }
     }
 
     public function IDForSearchResultsExtension()
     {
-        return $this->owner->IsRangeChild() ? $this->owner->RangeParentID : null;
+        return $this->getOwner()->IsRangeChild() ? $this->getOwner()->RangeParentID : null;
     }
 
 
@@ -109,18 +106,14 @@ class RangeProduct extends Extension
 
     public function IsRangeChild(): bool
     {
-        if (null === $this->getOwner()->_is_range_child) {
-            $this->getOwner()->_is_range_child = ((bool) $this->getOwner()->MyRangeParent());
-        }
+        $this->getOwner()->_is_range_child ??= (bool) $this->getOwner()->MyRangeParent();
 
         return $this->getOwner()->_is_range_child;
     }
 
     public function IsRangeParent(): bool
     {
-        if (null === $this->getOwner()->_is_range_parent) {
-            $this->getOwner()->_is_range_parent = $this->getOwner()->RangeChildren()->exists();
-        }
+        $this->getOwner()->_is_range_parent ??= $this->getOwner()->RangeChildren()->exists();
 
         return $this->getOwner()->_is_range_parent;
     }
