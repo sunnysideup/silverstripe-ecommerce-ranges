@@ -1,7 +1,10 @@
 <?php
 
+namespace Sunnysideup\EcommerceRanges\Extensions;
+
 use SilverStripe\Forms\FieldList;
-use SilverStripe\ORM\DataExtension;
+
+use SilverStripe\Core\Extension;
 
 use Sunnysideup\Ecommerce\Pages\Product;
 use Sunnysideup\Ecommerce\Pages\ProductGroup;
@@ -15,7 +18,8 @@ use SilverStripe\Forms\GridField\GridFieldAddExistingAutocompleter;
 use SilverStripe\Forms\HeaderField;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Forms\TreeDropdownField;
-use SilverStripe\ORM\ArrayList;
+
+use SilverStripe\Model\List\ArrayList;
 use SilverStripe\ORM\DataList;
 use Sunnysideup\Ecommerce\Forms\Gridfield\Configs\GridFieldEditOriginalPageConfig;
 use Sunnysideup\Ecommerce\Model\Money\EcommerceCurrency;
@@ -23,7 +27,7 @@ use Sunnysideup\Ecommerce\Model\Money\EcommerceCurrency;
 use Sunnysideup\Ecommerce\Config\EcommerceConfig;
 
 
-class RangeProduct extends DataExtension
+class RangeProduct extends Extension
 {
     private static $casting = [
         'RangeIdentifierCalculated' => 'Varchar',
