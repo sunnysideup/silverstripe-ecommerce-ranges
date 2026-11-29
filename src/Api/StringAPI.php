@@ -15,7 +15,13 @@ class StringAPI
     public static function longest_common_substring($words)
     {
         $words = array_map('strtolower', array_map('trim', $words));
-        $sort_by_strlen = create_function('$a, $b', 'if (strlen($a) == strlen(bool $b)) { return strcmp($a, $b); } return (strlen($a) < strlen(bool $b)) ? -1 : 1;');
+        $sort_by_strlen = function ($a, $b) {
+            if (strlen($a) === strlen($b)) {
+                return strcmp($a, $b);
+            }
+
+            return (strlen($a) < strlen($b)) ? -1 : 1;
+        };
         usort($words, $sort_by_strlen);
         // We have to assume that each string has something in common with the first
         // string (post sort), we just need to figure out what the longest common

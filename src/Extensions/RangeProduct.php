@@ -1,5 +1,7 @@
 <?php
 
+namespace Sunnysideup\EcommerceRanges\Extensions;
+
 use SilverStripe\Forms\FieldList;
 
 use SilverStripe\Core\Extension;
