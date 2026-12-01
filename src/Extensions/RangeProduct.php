@@ -2,9 +2,8 @@
 
 namespace Sunnysideup\EcommerceRanges\Extensions;
 
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
-
-use SilverStripe\ORM\DataExtension;
 
 use Sunnysideup\Ecommerce\Pages\Product;
 use Sunnysideup\Ecommerce\Pages\ProductGroup;
@@ -24,7 +23,7 @@ use Sunnysideup\Ecommerce\Model\Money\EcommerceCurrency;
 use Sunnysideup\Ecommerce\Config\EcommerceConfig;
 
 
-class RangeProduct extends DataExtension
+class RangeProduct extends Extension
 {
     private static $casting = [
         'RangeIdentifierCalculated' => 'Varchar',
